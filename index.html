@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Un any més a Vilassar · Amic Invisible 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0b1624;
+      --bg-card: #faf5eb;
+      --bg-card-warm: #f3ead8;
+      --ink: #1c1917;
+      --ink-muted: #5c5346;
+      --crimson: #9e2222;
+      --crimson-dark: #7a1818;
+      --gold: #d8a23a;
+      --gold-light: #f3d285;
+      --pine: #1e4635;
+      --border-warm: rgba(158, 34, 34, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, #1b314e 0%, var(--bg-night) 65%);
+      color: var(--ink);
+      padding: 20px 14px 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.78;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 3;
+      max-width: 620px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: rgba(250, 245, 235, 0.85);
+      font-size: 0.82rem;
+    }
+
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(243, 210, 133, 0.28);
+      color: var(--gold-light);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #faf5eb;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(243, 210, 133, 0.5);
+    }
+    .ghost-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    .postcard {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 26px;
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(243, 210, 133, 0.35);
+      overflow: hidden;
+    }
+
+    /* Visual stage with crossfading illustrations */
+    .visual-stage {
+      position: relative;
+      aspect-ratio: 16 / 9.5;
+      background: #13253c;
+      overflow: hidden;
+    }
+
+    .scene-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .scene-img.is-active {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body.is-playing:not(.motion-paused) .scene-img.is-active {
+        animation: gentle-kenburns 18s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes gentle-kenburns {
+      from { transform: scale(1) translate3d(0, 0, 0); }
+      to { transform: scale(1.055) translate3d(0, -1.5%, 0); }
+    }
+
+    .stage-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 22, 36, 0.18) 0%,
+        rgba(11, 22, 36, 0.1) 42%,
+        rgba(11, 22, 36, 0.82) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 22px;
+      color: #fff;
+    }
+
+    .scene-pill {
+      align-self: flex-start;
+      background: rgba(11, 22, 36, 0.68);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(243, 210, 133, 0.4);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title-wrap h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      line-height: 1.1;
+      margin: 0 0 4px;
+      color: #fffdf8;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+    }
+    .hero-title-wrap p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(255, 250, 238, 0.9);
+    }
+
+    .content-body {
+      padding: 24px 22px 30px;
+    }
+
+    .greeting-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .greeting-eyebrow {
+      display: inline-block;
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+    .greeting-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.4rem, 4.2vw, 1.85rem);
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .greeting-sub {
+      margin: 0 auto;
+      max-width: 470px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* Music Player + Synchronized Lyric Stage */
+    .music-card {
+      background: linear-gradient(155deg, #13253b 0%, #0d1a2a 100%);
+      color: #faf5eb;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 30px rgba(11, 22, 36, 0.22);
+      border: 1px solid rgba(216, 162, 58, 0.35);
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #1c1408;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(216, 162, 58, 0.45);
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+    .play-btn:hover {
+      transform: scale(1.04);
+    }
+    .play-btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .play-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .track-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .track-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .track-sub {
+      font-size: 0.8rem;
+      color: rgba(250, 245, 235, 0.72);
+      margin: 0 0 8px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .seek-bar {
+      flex: 1;
+      accent-color: var(--gold);
+      height: 5px;
+      cursor: pointer;
+    }
+    .time-label {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      color: rgba(250, 245, 235, 0.75);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    /* Synchronized Stanza Karaoke Box */
+    .lyric-stage {
+      margin-top: 16px;
+      padding: 18px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      min-height: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .stanza-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .stanza-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+    .lyric-line {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1rem, 3.3vw, 1.2rem);
+      line-height: 1.35;
+      color: rgba(250, 245, 235, 0.44);
+      transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+      cursor: pointer;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .lyric-line.is-sung {
+      color: rgba(250, 245, 235, 0.82);
+    }
+    .lyric-line.is-current {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .lyric-line.is-current {
+        transform: scale(1.04);
+      }
+    }
+
+    /* Details strip */
+    .event-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 500px) {
+      .event-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+    .event-pill {
+      background: var(--bg-card-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .event-pill-label {
+      display: block;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .event-pill-val {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    /* Secret Santa Envelope & Scratch Reveal */
+    .reveal-section {
+      background: linear-gradient(180deg, #fffdf9 0%, #f5ecdc 100%);
+      border: 2px solid rgba(158, 34, 34, 0.22);
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .reveal-heading {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.3rem;
+      margin: 0 0 6px;
+      color: var(--crimson-dark);
+    }
+    .reveal-hint {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Parent wrapper holds focus indicator so clipped child doesn't clip focus outline */
+    .scratch-focus-wrap {
+      max-width: 390px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      padding: 3px;
+    }
+    .scratch-focus-wrap:focus-within {
+      outline: 3px solid var(--crimson);
+      outline-offset: 2px;
+    }
+
+    .scratch-card {
+      position: relative;
+      height: 164px;
+      border-radius: 16px;
+      overflow: hidden;
+      clip-path: inset(0 round 16px);
+      background:
+        radial-gradient(circle at 50% 20%, #fffaf0 0%, #f4e3c1 100%);
+      border: 1px solid rgba(216, 162, 58, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .assigned-eyebrow {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--pine);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .assigned-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.85rem, 6vw, 2.45rem);
+      font-weight: 700;
+      color: var(--crimson);
+      margin: 0;
+      line-height: 1.1;
+    }
+    .assigned-note {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      max-width: 310px;
+    }
+
+    #scratch-foil {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.55s ease;
+    }
+    #scratch-foil.is-cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .direct-open-btn {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(158, 34, 34, 0.28);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .direct-open-btn:hover {
+      background: var(--crimson-dark);
+    }
+    .direct-open-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .direct-open-btn[hidden] {
+      display: none;
+    }
+
+    .secret-reminder {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Demo switcher banner (only visible in demo mode) */
+    .demo-switcher {
+      max-width: 620px;
+      margin: 0 auto 14px;
+      position: relative;
+      z-index: 3;
+      background: rgba(216, 162, 58, 0.16);
+      border: 1px dashed rgba(243, 210, 133, 0.55);
+      border-radius: 14px;
+      padding: 10px 14px;
+      color: #faf5eb;
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .demo-switcher select, .demo-switcher a {
+      background: #faf5eb;
+      color: #1c1917;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="demo-switcher" id="demo-bar" hidden>
+    <span>🧪 <strong>Mode Previsualització</strong> (cap sorteig real revelat):</span>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <label for="demo-person" class="sr-only" style="position:absolute;left:-9999px;">Simula vista de:</label>
+      <select id="demo-person">
+        <option value="Mama|Claudi|Un regal ben pensat per al dia de Nadal a casa teva!">Vista: Mama (exemple)</option>
+        <option value="Marta|La Marta! ✨|Autoregal oficial homologat mentre menges neules!">Vista: Marta (autoregal!)</option>
+        <option value="Dadat|Bernat|A veure si aquest any no trobes el culpable!">Vista: Montse / Dadat (exemple)</option>
+        <option value="Sito|Mama|Aquest any segur que l'encertes!">Vista: Sito (exemple)</option>
+      </select>
+      <a href="preview-mail.html">📧 Veure el Mail HTML</a>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <span class="badge-top">🎄 Nadal a Vilassar · 2026</span>
+  </header>
+
+  <main class="postcard">
+    <div class="visual-stage">
+      <img
+        src="assets/vilassar_nadal_cover.jpg?v=2"
+        alt="Casa de la Montse gran a Vilassar de Mar il·luminada per Nadal"
+        class="scene-img is-active"
+        id="img-vilassar"
+      >
+      <img
+        src="assets/taula_tio_nadal.jpg"
+        alt="Taula de Nadal amb el Tió sota la manta, torrons, neules i copes de cava"
+        class="scene-img"
+        id="img-taula"
+      >
+      <div class="stage-gradient">
+        <span class="scene-pill" id="scene-caption">📍 Vilassar de Mar · Casa la Montse gran</span>
+        <div class="hero-title-wrap">
+          <h1>Un any més a Vilassar</h1>
+          <p>L'Amic Invisible del Dia de Nadal</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-body">
+      <section class="greeting-box">
+        <span class="greeting-eyebrow">Edició Especial 2026</span>
+        <h2 class="greeting-title" id="greeting-name">Hola, família!</h2>
+        <p class="greeting-sub">
+          Puja el volum per escoltar la nadala oficial d'enguany i descobreix a sota a qui li faràs el regal el <strong>dia de Nadal a casa la Mama</strong>.
+        </p>
+      </section>
+
+      <section class="music-card" aria-label="Reproductor de la nadala familiar">
+        <audio id="song-audio" src="assets/vilassar.mp3" preload="metadata"></audio>
+        <div class="player-controls">
+          <button type="button" class="play-btn" id="play-btn" aria-label="Escolta la cançó">
+            <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <div class="track-meta">
+            <p class="track-title">🎵 Un any més a Vilassar</p>
+            <p class="track-sub">Nadala original de la família · 1:26</p>
+            <div class="progress-row">
+              <input type="range" id="seek-bar" class="seek-bar" min="0" max="86.52" step="0.1" value="0" aria-label="Posició de la cançó">
+              <span class="time-label" id="time-label">0:00 / 1:26</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lyric-stage" aria-live="polite">
+          <span class="stanza-tag" id="stanza-tag">Prem Play per començar 🔊</span>
+          <div class="stanza-lines" id="stanza-lines"></div>
+        </div>
+      </section>
+
+      <div class="event-pills">
+        <div class="event-pill">
+          <span class="event-pill-label">Quan</span>
+          <span class="event-pill-val">25 de desembre (Nadal)</span>
+        </div>
+        <div class="event-pill">
+          <span class="event-pill-label">On</span>
+          <span class="event-pill-val">Casa la Montse gran</span>
+        </div>
+        <div class="event-pill">
+          <span class="event-pill-label">Pressupost</span>
+          <span class="event-pill-val">Màxim 30 €</span>
+        </div>
+      </div>
+
+      <section class="reveal-section" aria-labelledby="reveal-title">
+        <h3 class="reveal-heading" id="reveal-title">🎁 El teu sobre de l'Amic Invisible</h3>
+        <p class="reveal-hint" id="reveal-hint">
+          Rasca el segell daurat amb el dit (o prem el botó vermell) per veure qui t'ha tocat:
+        </p>
+
+        <div class="scratch-focus-wrap">
+          <div class="scratch-card" id="scratch-card">
+            <span class="assigned-eyebrow">Aquest Nadal regales a:</span>
+            <p class="assigned-name" id="assigned-target">???</p>
+            <p class="assigned-note" id="assigned-note">Recorda: és top secret fins al dia de Nadal a Vilassar!</p>
+            <canvas id="scratch-foil" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <button type="button" class="direct-open-btn" id="direct-open-btn">
+          ✉️ Obre el sobre directament
+        </button>
+
+        <p class="secret-reminder">
+          🤫 Pssst: ni tan sols en Nat ha vist el resultat del sorteig!
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Millisecond-synced stanzas from Groq Whisper alignment of "Un any més a Vilassar.mp3"
+    const STANZAS = [
+      {
+        tag: "✨ Introducció · Vilassar de Mar",
+        scene: "vilassar",
+        caption: "📍 Vilassar de Mar · Les llums de Nadal",
+        start: 0.0,
+        end: 8.75,
+        lines: [
+          { start: 0.0, end: 8.75, text: "«Un any més a Vilassar...» 🎶" }
+        ]
+      },
+      {
+        tag: "Estrofa 1 · Arriba Nadal",
+        scene: "vilassar",
+        caption: "🚗 Vilassar de Mar · Buscant lloc per aparcar...",
+        start: 8.75,
+        end: 17.80,
+        lines: [
+          { start: 8.80, end: 10.42, text: "Ja ha arribat el Nadal," },
+          { start: 10.42, end: 12.70, text: "un any més a Vilassar," },
+          { start: 13.45, end: 15.64, text: "el fred i les llums puntuals" },
+          { start: 15.64, end: 17.80, text: "i com costa aparcar...!" }
+        ]
+      },
+      {
+        tag: "Estrofa 2 · Brindis pels qui són lluny",
+        scene: "vilassar",
+        caption: "🥂 Records a l'Ot, al Nil i als de Galícia!",
+        start: 17.80,
+        end: 27.20,
+        lines: [
+          { start: 18.20, end: 20.60, text: "Pa amb tomàquet i pernil," },
+          { start: 20.60, end: 22.40, text: "molts records a l'Ot i al Nil," },
+          { start: 22.90, end: 24.45, text: "deixem fora l'avarícia" },
+          { start: 24.45, end: 27.20, text: "i brindem pels de Galícia." }
+        ]
+      },
+      {
+        tag: "Estrofa 3 · Casa la Montse gran",
+        scene: "taula",
+        caption: "🪵 Casa la Mama · El torró i el Tió a punt",
+        start: 27.20,
+        end: 36.60,
+        lines: [
+          { start: 27.70, end: 29.05, text: "A la taula hi ha el torró," },
+          { start: 29.05, end: 31.65, text: "ja està tot ben preparat," },
+          { start: 32.30, end: 33.80, text: "toca fer cagar el tió," },
+          { start: 33.80, end: 36.60, text: "un any més el dia ha arribat." }
+        ]
+      },
+      {
+        tag: "Estrofa 4 · Sota la manta del Tió",
+        scene: "taula",
+        caption: "🍫 En Pep estira i la Taíssa canta!",
+        start: 36.60,
+        end: 46.15,
+        lines: [
+          { start: 37.00, end: 38.82, text: "Caramels, xocolatines," },
+          { start: 38.82, end: 41.20, text: "amagats sota la manta." },
+          { start: 41.76, end: 43.46, text: "És el Pep qui més estira," },
+          { start: 43.46, end: 46.15, text: "la Taíssa qui més canta." }
+        ]
+      },
+      {
+        tag: "Estrofa 5 · Tota la família a taula",
+        scene: "taula",
+        caption: "🧦 La Jana, la iaia, la Mònica, la Laia i en Claudi",
+        start: 46.15,
+        end: 55.60,
+        lines: [
+          { start: 46.45, end: 48.34, text: "La Jana parla amb la iaia," },
+          { start: 48.34, end: 50.68, text: "la Mònica va ben guarnida," },
+          { start: 50.90, end: 52.62, text: "uns mitjons nous per la Laia," },
+          { start: 52.62, end: 55.60, text: "i el Claudi que tot s'ho mira." }
+        ]
+      },
+      {
+        tag: "Estrofa 6 · L'Amic Invisible!",
+        scene: "taula",
+        caption: "🎁 En Sito encantat i la Dadat buscant el culpable",
+        start: 55.60,
+        end: 65.05,
+        lines: [
+          { start: 55.90, end: 57.55, text: "Diu el «Sito» que li agrada," },
+          { start: 57.55, end: 60.54, text: "aquest any l'han encertada." },
+          { start: 60.58, end: 62.06, text: "La Dadat busca el culpable" },
+          { start: 62.06, end: 65.05, text: "del seu regal tan amable." }
+        ]
+      },
+      {
+        tag: "Estrofa 7 · Neules i Cava",
+        scene: "taula",
+        caption: "🥂 La Marta amb les neules i en Bernat amb el cava",
+        start: 65.05,
+        end: 74.35,
+        lines: [
+          { start: 65.25, end: 66.68, text: "I la Marta menja neules," },
+          { start: 66.68, end: 69.40, text: "i en Bernat serveix el cava," },
+          { start: 69.96, end: 71.72, text: "i contents de tornar a veure'ns," },
+          { start: 71.72, end: 74.35, text: "però tristos quan s'acaba." }
+        ]
+      },
+      {
+        tag: "🎄 Tornada Final · Bon Nadal, família!",
+        scene: "vilassar",
+        caption: "✨ Bon Nadal 2026 a Vilassar de Mar!",
+        start: 74.35,
+        end: 87.0,
+        lines: [
+          { start: 74.65, end: 77.00, text: "Ja ha arribat el Nadal," },
+          { start: 77.00, end: 79.35, text: "un any més a Vilassar," },
+          { start: 79.44, end: 81.34, text: "el fred i les llums puntuals" },
+          { start: 81.34, end: 86.52, text: "i com costa aparcar...!" }
+        ]
+      }
+    ];
+
+    // Decode sealed token (?s=salted-xor-base64url) or ?p=base64url, or ?demo=1
+    const SEAL_KEY = new TextEncoder().encode('vilassar2026-saliveta');
+    function b64UrlToBytes(str) {
+      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+      const b64 = str.replace(/-/g, '+').replace(/_/g, '/') + pad;
+      const bin = atob(b64);
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    }
+    function decodeSealedToken(str) {
+      const raw = b64UrlToBytes(str);
+      if (raw.length < 6) throw new Error('short');
+      const salt = raw.slice(0, 4);
+      const body = raw.slice(4);
+      const out = new Uint8Array(body.length);
+      for (let i = 0; i < body.length; i++) {
+        out[i] = body[i] ^ salt[i % 4] ^ SEAL_KEY[i % SEAL_KEY.length];
+      }
+      return JSON.parse(new TextDecoder().decode(out));
+    }
+    function decodeBase64UrlUtf8(str) {
+      return new TextDecoder().decode(b64UrlToBytes(str));
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const sealed = params.get('s');
+    const token = params.get('p');
+    const isDemo = params.get('demo') === '1' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const greetingEl = document.getElementById('greeting-name');
+    const targetEl = document.getElementById('assigned-target');
+    const noteEl = document.getElementById('assigned-note');
+    const demoBar = document.getElementById('demo-bar');
+    const demoSelect = document.getElementById('demo-person');
+
+    function applyRecipient(giver, target, note) {
+      greetingEl.textContent = `Hola, ${giver}!`;
+      targetEl.textContent = target;
+      noteEl.textContent = note || 'Recorda: màxim 30 € i secret absolut fins al dia de Nadal a casa la Mama!';
+    }
+
+    if (sealed || token) {
+      try {
+        const data = sealed ? decodeSealedToken(sealed) : JSON.parse(decodeBase64UrlUtf8(token));
+        applyRecipient(data.g, data.t, data.n);
+      } catch {
+        greetingEl.textContent = 'Enllaç incomplet';
+        targetEl.textContent = 'Obre el link del teu correu';
+      }
+    } else if (isDemo) {
+      demoBar.hidden = false;
+      const updateDemo = () => {
+        const [g, t, n] = demoSelect.value.split('|');
+        applyRecipient(g, t, n);
+        resetFoil();
+      };
+      demoSelect.addEventListener('change', updateDemo);
+      applyRecipient('Mama', 'Claudi', 'Un regal ben pensat per al dia de Nadal a casa teva!');
+    } else {
+      greetingEl.textContent = 'Hola, família!';
+      targetEl.textContent = 'Obre el link del teu correu ✉️';
+      noteEl.textContent = 'Cada familiar té el seu propi enllaç secret al correu electrònic!';
+    }
+
+    // Audio & Karaoke sync
+    const audio = document.getElementById('song-audio');
+    const playBtn = document.getElementById('play-btn');
+    const iconPlay = document.getElementById('icon-play');
+    const iconPause = document.getElementById('icon-pause');
+    const seekBar = document.getElementById('seek-bar');
+    const timeLabel = document.getElementById('time-label');
+    const stanzaTag = document.getElementById('stanza-tag');
+    const stanzaLines = document.getElementById('stanza-lines');
+    const imgVilassar = document.getElementById('img-vilassar');
+    const imgTaula = document.getElementById('img-taula');
+    const sceneCaption = document.getElementById('scene-caption');
+
+    let currentStanzaIdx = -1;
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = String(s % 60).padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    function renderStanza(idx, currentTime) {
+      const st = STANZAS[idx];
+      if (!st) return;
+      if (idx !== currentStanzaIdx) {
+        currentStanzaIdx = idx;
+        stanzaTag.textContent = st.tag;
+        sceneCaption.textContent = st.caption;
+        const showTaula = st.scene === 'taula';
+        imgTaula.classList.toggle('is-active', showTaula);
+        imgVilassar.classList.toggle('is-active', !showTaula);
+
+        stanzaLines.innerHTML = '';
+        st.lines.forEach((ln) => {
+          const div = document.createElement('div');
+          div.className = 'lyric-line';
+          div.textContent = ln.text;
+          div.addEventListener('click', () => {
+            audio.currentTime = ln.start;
+            if (audio.paused) audio.play();
+          });
+          stanzaLines.appendChild(div);
+        });
+      }
+
+      const children = stanzaLines.children;
+      st.lines.forEach((ln, i) => {
+        const el = children[i];
+        if (!el) return;
+        const isCurrent = currentTime >= ln.start - 0.08 && currentTime < ln.end;
+        const isSung = currentTime >= ln.end;
+        el.classList.toggle('is-current', isCurrent);
+        el.classList.toggle('is-sung', isSung && !isCurrent);
+      });
+    }
+
+    // Initial stanza render
+    renderStanza(1, 0);
+    stanzaTag.textContent = 'Prem Play per escoltar la nadala 🔊';
+
+    function syncPlayState() {
+      const playing = !audio.paused;
+      document.body.classList.toggle('is-playing', playing);
+      iconPlay.hidden = playing;
+      iconPause.hidden = !playing;
+      // Label switches cleanly between Play and Pause without aria-pressed
+      playBtn.setAttribute('aria-label', playing ? 'Pausa la cançó' : 'Escolta la cançó');
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+    audio.addEventListener('play', syncPlayState);
+    audio.addEventListener('pause', syncPlayState);
+    audio.addEventListener('ended', syncPlayState);
+
+    audio.addEventListener('timeupdate', () => {
+      const t = audio.currentTime;
+      seekBar.value = t;
+      timeLabel.textContent = `${fmtTime(t)} / ${fmtTime(audio.duration || 86.52)}`;
+      const idx = STANZAS.findIndex((s) => t >= s.start && t < s.end);
+      if (idx !== -1) renderStanza(idx, t);
+    });
+
+    seekBar.addEventListener('input', () => {
+      audio.currentTime = Number(seekBar.value);
+    });
+
+    // Scratch-off foil + 1-click envelope reveal
+    const foil = document.getElementById('scratch-foil');
+    const card = document.getElementById('scratch-card');
+    const directBtn = document.getElementById('direct-open-btn');
+    const revealHint = document.getElementById('reveal-hint');
+    const ctx = foil.getContext('2d');
+    let isDrawing = false;
+    let revealed = false;
+
+    function resetFoil() {
+      revealed = false;
+      foil.classList.remove('is-cleared');
+      directBtn.hidden = false;
+      revealHint.textContent = 'Rasca el segell daurat amb el dit (o prem el botó vermell) per veure qui t\'ha tocat:';
+
+      const rect = card.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      foil.width = Math.max(1, Math.floor(rect.width * dpr));
+      foil.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, '#c8912c');
+      grad.addColorStop(0.35, '#f2d284');
+      grad.addColorStop(0.65, '#d59d34');
+      grad.addColorStop(1, '#9f6d18');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      // Crimson wax seal circle in center
+      const cx = rect.width / 2;
+      const cy = rect.height / 2 - 6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 31, 0, Math.PI * 2);
+      ctx.fillStyle = '#9e2222';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#f8df9d';
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff9ec';
+      ctx.font = '700 22px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🎄', cx, cy + 1);
+
+      ctx.fillStyle = '#3d2704';
+      ctx.font = '700 13px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText('RASCA AQUÍ PER DESCOBRIR-HO ✨', cx, cy + 50);
+    }
+
+    function revealCompletely() {
+      if (revealed) return;
+      revealed = true;
+      foil.classList.add('is-cleared');
+      directBtn.hidden = true;
+      revealHint.textContent = '🎉 Ja tens el teu Amic Invisible! Guarda bé el secret fins al dia de Nadal.';
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (revealed) return;
+      const rect = foil.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function checkScratchRatio() {
+      if (revealed) return;
+      try {
+        const img = ctx.getImageData(0, 0, foil.width, foil.height).data;
+        let clear = 0;
+        const step = 32;
+        let total = 0;
+        for (let i = 3; i < img.length; i += 4 * step) {
+          total++;
+          if (img[i] < 128) clear++;
+        }
+        if (total > 0 && clear / total > 0.36) revealCompletely();
+      } catch {}
+    }
+
+    foil.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      foil.setPointerCapture(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+    foil.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      scratchAt(e.clientX, e.clientY);
+    });
+    foil.addEventListener('pointerup', () => {
+      isDrawing = false;
+      checkScratchRatio();
+    });
+
+    directBtn.addEventListener('click', revealCompletely);
+    window.addEventListener('load', resetFoil);
+    window.addEventListener('resize', () => { if (!revealed) resetFoil(); });
+
+    // Gentle Christmas snow always active
+    const motionPaused = false;
+
+    // Lightweight compositor-friendly snow particles
+    const snowCanvas = document.getElementById('snow-canvas');
+    const sctx = snowCanvas.getContext('2d');
+    let flakes = [];
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * snowCanvas.width,
+        y: Math.random() * snowCanvas.height,
+        r: 1.2 + Math.random() * 2.4,
+        vy: 0.35 + Math.random() * 0.75,
+        vx: -0.25 + Math.random() * 0.5
+      }));
+    }
+    resizeSnow();
+    window.addEventListener('resize', resizeSnow);
+
+    function tickSnow() {
+      if (!motionPaused) {
+        sctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        sctx.fillStyle = 'rgba(255, 250, 240, 0.72)';
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > snowCanvas.height) { f.y = -4; f.x = Math.random() * snowCanvas.width; }
+          if (f.x < 0) f.x = snowCanvas.width;
+          if (f.x > snowCanvas.width) f.x = 0;
+          sctx.beginPath();
+          sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sctx.fill();
+        }
+      }
+      requestAnimationFrame(tickSnow);
+    }
+    requestAnimationFrame(tickSnow);
+  </script>
+</body>
+</html>

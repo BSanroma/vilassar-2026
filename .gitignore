@@ -1,0 +1,7 @@
+.DS_Store
+whisper_timestamps.json
+*sealed*
+*secret*
+*.py
+*.js
+*.log
