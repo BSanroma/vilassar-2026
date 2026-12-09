@@ -563,20 +563,6 @@
 <body>
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <div class="demo-switcher" id="demo-bar" hidden>
-    <span>🧪 <strong>Mode Previsualització</strong> (cap sorteig real revelat):</span>
-    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-      <label for="demo-person" class="sr-only" style="position:absolute;left:-9999px;">Simula vista de:</label>
-      <select id="demo-person">
-        <option value="Mama|Claudi|Un regal ben pensat per al dia de Nadal a casa teva!">Vista: Mama (exemple)</option>
-        <option value="Marta|La Marta! ✨|Autoregal oficial homologat mentre menges neules!">Vista: Marta (autoregal!)</option>
-        <option value="Dadat|Bernat|A veure si aquest any no trobes el culpable!">Vista: Montse / Dadat (exemple)</option>
-        <option value="Sito|Mama|Aquest any segur que l'encertes!">Vista: Sito (exemple)</option>
-      </select>
-      <a href="preview-mail.html">📧 Veure el Mail HTML</a>
-    </div>
-  </div>
-
   <header class="topbar">
     <span class="badge-top">🎄 Nadal a Vilassar · 2026</span>
   </header>
@@ -817,12 +803,9 @@
     const params = new URLSearchParams(window.location.search);
     const sealed = params.get('s');
     const token = params.get('p');
-    const isDemo = params.get('demo') === '1' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
     const greetingEl = document.getElementById('greeting-name');
     const targetEl = document.getElementById('assigned-target');
     const noteEl = document.getElementById('assigned-note');
-    const demoBar = document.getElementById('demo-bar');
-    const demoSelect = document.getElementById('demo-person');
 
     let currentGiverName = 'família';
 
@@ -843,15 +826,6 @@
         greetingEl.textContent = 'Enllaç incomplet';
         targetEl.textContent = 'Obre el link del teu correu';
       }
-    } else if (isDemo) {
-      demoBar.hidden = false;
-      const updateDemo = () => {
-        const [g, t, n] = demoSelect.value.split('|');
-        applyRecipient(g, t, n);
-        resetFoil();
-      };
-      demoSelect.addEventListener('change', updateDemo);
-      applyRecipient('Mama', 'Claudi', 'Un regal ben pensat per al dia de Nadal a casa teva!');
     } else {
       greetingEl.textContent = 'Hola, família!';
       targetEl.textContent = 'Obre el link del teu correu ✉️';
