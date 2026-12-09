@@ -296,30 +296,61 @@
     /* Synchronized Stanza Karaoke Box */
     .lyric-stage {
       margin-top: 16px;
-      padding: 18px 16px;
+      padding: 20px 16px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      min-height: 146px;
+      min-height: 148px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       position: relative;
+      transition: background-color 0.5s ease, border-color 0.5s ease;
     }
-    .stanza-tag {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+    .lyric-stage.is-finale {
+      background: radial-gradient(circle at 50% 30%, rgba(216, 162, 58, 0.24) 0%, rgba(158, 34, 34, 0.22) 100%);
+      border-color: rgba(243, 210, 133, 0.55);
+    }
+    .finale-box {
+      animation: finale-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes finale-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .finale-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.45rem, 4.8vw, 1.95rem);
+      font-weight: 700;
       color: var(--gold-light);
-      margin-bottom: 8px;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .finale-sub {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: rgba(250, 245, 235, 0.9);
+    }
+    .replay-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(243, 210, 133, 0.45);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-family: inherit;
+      font-size: 0.78rem;
       font-weight: 600;
+      cursor: pointer;
+    }
+    .replay-chip:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
     .stanza-lines {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       width: 100%;
     }
     .lyric-line {
@@ -599,8 +630,7 @@
           </div>
         </div>
 
-        <div class="lyric-stage" aria-live="polite">
-          <span class="stanza-tag" id="stanza-tag">Prem Play per començar 🔊</span>
+        <div class="lyric-stage" id="lyric-stage" aria-live="polite">
           <div class="stanza-lines" id="stanza-lines"></div>
         </div>
       </section>
@@ -699,16 +729,14 @@
         ]
       },
       {
-        tag: "Estrofa 4 · Sota la manta del Tió",
         scene: "taula",
-        caption: "🍫 En Pep estira i la Taíssa canta!",
         start: 36.60,
         end: 46.15,
         lines: [
           { start: 37.00, end: 38.82, text: "Caramels, xocolatines," },
           { start: 38.82, end: 41.20, text: "amagats sota la manta." },
           { start: 41.76, end: 43.46, text: "És el Pep qui més estira," },
-          { start: 43.46, end: 46.15, text: "la Taíssa qui més canta." }
+          { start: 43.46, end: 46.15, text: "la Thaissa qui més canta." }
         ]
       },
       {
@@ -751,16 +779,14 @@
         ]
       },
       {
-        tag: "🎄 Tornada Final · Bon Nadal, família!",
         scene: "vilassar",
-        caption: "✨ Bon Nadal 2026 a Vilassar de Mar!",
         start: 74.35,
-        end: 87.0,
+        end: 83.50,
         lines: [
           { start: 74.65, end: 77.00, text: "Ja ha arribat el Nadal," },
           { start: 77.00, end: 79.35, text: "un any més a Vilassar," },
           { start: 79.44, end: 81.34, text: "el fred i les llums puntuals" },
-          { start: 81.34, end: 86.52, text: "i com costa aparcar...!" }
+          { start: 81.34, end: 83.40, text: "i com costa aparcar...!" }
         ]
       }
     ];
@@ -798,10 +824,15 @@
     const demoBar = document.getElementById('demo-bar');
     const demoSelect = document.getElementById('demo-person');
 
+    let currentGiverName = 'família';
+
     function applyRecipient(giver, target, note) {
-      greetingEl.textContent = `Hola, ${giver}!`;
+      currentGiverName = giver || 'família';
+      greetingEl.textContent = `Hola, ${currentGiverName}!`;
       targetEl.textContent = target;
       noteEl.textContent = note || 'Recorda: màxim 30 € i secret absolut fins al dia de Nadal a casa la Mama!';
+      const finaleTitleEl = document.getElementById('finale-greeting-title');
+      if (finaleTitleEl) finaleTitleEl.textContent = `🎄 Bon Nadal, ${currentGiverName}! ✨`;
     }
 
     if (sealed || token) {
@@ -834,13 +865,13 @@
     const iconPause = document.getElementById('icon-pause');
     const seekBar = document.getElementById('seek-bar');
     const timeLabel = document.getElementById('time-label');
-    const stanzaTag = document.getElementById('stanza-tag');
+    const lyricStage = document.getElementById('lyric-stage');
     const stanzaLines = document.getElementById('stanza-lines');
     const imgVilassar = document.getElementById('img-vilassar');
     const imgTaula = document.getElementById('img-taula');
-    const sceneCaption = document.getElementById('scene-caption');
 
     let currentStanzaIdx = -1;
+    let showingFinale = false;
 
     function fmtTime(sec) {
       const s = Math.max(0, Math.floor(sec || 0));
@@ -849,13 +880,35 @@
       return `${m}:${r}`;
     }
 
+    function showFinaleGreeting() {
+      if (showingFinale) return;
+      showingFinale = true;
+      currentStanzaIdx = -1;
+      lyricStage.classList.add('is-finale');
+      imgTaula.classList.remove('is-active');
+      imgVilassar.classList.add('is-active');
+      stanzaLines.innerHTML = `
+        <div class="finale-box">
+          <p class="finale-title" id="finale-greeting-title">🎄 Bon Nadal, ${currentGiverName}! ✨</p>
+          <p class="finale-sub">Ens veiem el dia de Nadal a casa la Mama! 🥂</p>
+          <button type="button" class="replay-chip" id="replay-song-btn">↻ Torna a escoltar la cançó</button>
+        </div>
+      `;
+      document.getElementById('replay-song-btn').addEventListener('click', () => {
+        audio.currentTime = 0;
+        audio.play();
+      });
+    }
+
     function renderStanza(idx, currentTime) {
       const st = STANZAS[idx];
       if (!st) return;
+      if (showingFinale) {
+        showingFinale = false;
+        lyricStage.classList.remove('is-finale');
+      }
       if (idx !== currentStanzaIdx) {
         currentStanzaIdx = idx;
-        stanzaTag.textContent = st.tag;
-        sceneCaption.textContent = st.caption;
         const showTaula = st.scene === 'taula';
         imgTaula.classList.toggle('is-active', showTaula);
         imgVilassar.classList.toggle('is-active', !showTaula);
@@ -884,21 +937,20 @@
       });
     }
 
-    // Initial stanza render
+    // Initial stanza render (clean lyrics only)
     renderStanza(1, 0);
-    stanzaTag.textContent = 'Prem Play per escoltar la nadala 🔊';
 
     function syncPlayState() {
       const playing = !audio.paused;
       document.body.classList.toggle('is-playing', playing);
       iconPlay.hidden = playing;
       iconPause.hidden = !playing;
-      // Label switches cleanly between Play and Pause without aria-pressed
       playBtn.setAttribute('aria-label', playing ? 'Pausa la cançó' : 'Escolta la cançó');
     }
 
     playBtn.addEventListener('click', () => {
       if (audio.paused) {
+        if (showingFinale && audio.ended) audio.currentTime = 0;
         audio.play();
       } else {
         audio.pause();
@@ -906,12 +958,19 @@
     });
     audio.addEventListener('play', syncPlayState);
     audio.addEventListener('pause', syncPlayState);
-    audio.addEventListener('ended', syncPlayState);
+    audio.addEventListener('ended', () => {
+      syncPlayState();
+      showFinaleGreeting();
+    });
 
     audio.addEventListener('timeupdate', () => {
       const t = audio.currentTime;
       seekBar.value = t;
       timeLabel.textContent = `${fmtTime(t)} / ${fmtTime(audio.duration || 86.52)}`;
+      if (t >= 83.5) {
+        showFinaleGreeting();
+        return;
+      }
       const idx = STANZAS.findIndex((s) => t >= s.start && t < s.end);
       if (idx !== -1) renderStanza(idx, t);
     });
